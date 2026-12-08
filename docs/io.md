@@ -10,6 +10,7 @@
 | attributes | Additional attributes (e.g. `1`). | `list(any)` | `[]` | no |
 | authentication\_mode | The authentication mode for the cluster. Valid values are `CONFIG_MAP`, `API` or `API_AND_CONFIG_MAP` | `string` | `"CONFIG_MAP"` | no |
 | bootstrap\_self\_managed\_addons | Indicates whether or not to bootstrap self-managed addons after the cluster has been created | `bool` | `null` | no |
+| capabilities | Map of EKS Capabilities to create on the cluster (AWS Controllers for Kubernetes,<br>Argo CD, Kube Resource Orchestrator).<br>Each key is a unique, arbitrary name for the capability and each value supports:<br>  - `type`                          (Required) One of `ACK`, `KRO`, `ARGOCD`.<br>  - `capability_name`               (Optional) Name of the capability. Defaults to the map key.<br>  - `delete_propagation_policy`     (Optional) Valid value is `RETAIN`. Defaults to `RETAIN`.<br>  - `configuration`                 (Optional) Capability configuration, e.g. `{ argo_cd = { namespace = "argocd", aws_idc = { idc_instance_arn = "..." } } }`.<br>  - `create_iam_role`               (Optional) Whether to create an IAM role for the capability. Defaults to `true`.<br>  - `iam_role_arn`                  (Optional) Existing IAM role ARN to use instead of creating one.<br>  - `iam_role_name`                 (Optional) Name for the created IAM role.<br>  - `iam_role_path`                 (Optional) Path for the created IAM role.<br>  - `iam_role_description`          (Optional) Description for the created IAM role.<br>  - `iam_role_permissions_boundary` (Optional) Permissions boundary ARN for the created IAM role.<br>  - `iam_role_policy_arns`          (Optional) List of managed policy ARNs to attach to the created IAM role.<br>  - `iam_role_policy`               (Optional) Inline IAM policy JSON document to attach to the created IAM role.<br>  - `tags`                          (Optional) Additional tags for the capability and its IAM role. | `any` | `{}` | no |
 | cluster\_compute\_config | Configuration block for the cluster compute configuration | `any` | `{}` | no |
 | cluster\_encryption\_config\_enabled | Set to `true` to enable Cluster Encryption Configuration | `bool` | `true` | no |
 | cluster\_encryption\_config\_kms\_key\_deletion\_window\_in\_days | Cluster Encryption Config KMS Key Resource argument - key deletion windows in days post destruction | `number` | `10` | no |
@@ -28,7 +29,8 @@
 | create\_node\_iam\_role | Determines whether an EKS Auto node IAM role is created | `bool` | `true` | no |
 | eks\_additional\_security\_group\_ids | EKS additional security group id | `list(string)` | `[]` | no |
 | eks\_tags | Additional tags for EKS Cluster only. | `map(any)` | `{}` | no |
-| enable\_cluster\_creator\_admin\_permissions | Indicates whether or not to add the cluster creator (the identity used by Terraform) as an administrator via access entry | `bool` | `true` | no |
+| enable\_access\_entries | Whether to create EKS access entries and access policy associations | `bool` | `false` | no |
+| enable\_cluster\_creator\_admin\_permissions | Indicates whether or not to add the cluster creator (the identity used by Terraform) as an administrator via access entry | `bool` | `false` | no |
 | enable\_zonal\_shift | Enable zonal shift for automatic AZ failover on the EKS cluster. | `bool` | `false` | no |
 | enabled | Whether to create the resources. Set to `false` to prevent the module from creating any resources. | `bool` | `true` | no |
 | enabled\_cluster\_log\_types | A list of the desired control plane logging to enable. For more information, see https://docs.aws.amazon.com/en_us/eks/latest/userguide/control-plane-logs.html. Possible values [`api`, `audit`, `authenticator`, `controllerManager`, `scheduler`]. | `list(string)` | <pre>[<br>  "api",<br>  "audit",<br>  "authenticator",<br>  "controllerManager",<br>  "scheduler"<br>]</pre> | no |
@@ -79,6 +81,8 @@
 
 | Name | Description |
 |------|-------------|
+| capabilities | Map of attribute maps for all EKS Capabilities created |
+| capabilities\_iam\_role\_arns | Map of IAM role ARNs used by each EKS Capability, keyed by capability key |
 | cluster\_arn | The Amazon Resource Name (ARN) of the cluster |
 | cluster\_certificate\_authority\_data | Base64 encoded certificate data required to communicate with the cluster |
 | cluster\_endpoint | Endpoint for your Kubernetes API server |
