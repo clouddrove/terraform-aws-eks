@@ -13,31 +13,34 @@ on:
       - '**/*.tf'
       - '*.tf'
 jobs:
-  tf-checks-aws-managed-example:
+  
+  tf-diff-checks-aws-managed-example:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork != true
-    uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/aws_managed/'
+      terraform_directory: './examples/aws_managed/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
     secrets:
       BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
-  tf-checks-complete-example:
+  
+  tf-diff-checks-complete-example:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork != true
-    uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/complete/'
+      terraform_directory: './examples/complete/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
     secrets:
       BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
-  tf-checks-self-managed-example:
+  
+  tf-diff-checks-self-managed-example:
     if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork != true
-    uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/self_managed/'
+      terraform_directory: './examples/self_managed/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
